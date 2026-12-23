@@ -1,0 +1,296 @@
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --navy: #1a2660;
+  --paper: white;
+  --ink: #131a30;
+  --secondary: #545e71;
+  --line: #e1e4ec;
+  --accent: var(--navy);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101522;
+  --ink: #f6f8fc;
+  --secondary: #bcc5d8;
+  --line: #323a4d;
+  --accent: #a9bdff;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  font-family: Roboto, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.hub {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topbar .ant-segmented {
+  margin-left: auto;
+}
+
+.wordmark {
+  overflow: hidden;
+  width: 158px;
+  aspect-ratio: 4.15;
+}
+
+.wordmark img {
+  width: 143%;
+  margin-left: -21.5%;
+}
+
+.makes {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: min(460px, 90%);
+  margin: 0 auto clamp(28px, 6vh, 72px);
+}
+
+.makes img {
+  width: min(100%, 50px);
+  min-width: 0;
+  height: auto;
+}
+
+[data-theme="dark"] :is(.wordmark, .makes) {
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
+}
+
+.access {
+  display: grid;
+  grid-template-columns: minmax(450px, 46fr) 54fr;
+  grid-template-rows: auto 1fr auto;
+}
+
+.access header {
+  padding: clamp(24px, 4.5vh, 52px) clamp(28px, 3.5vw, 64px) 0;
+}
+
+.dealership {
+  grid-area: 1 / 2 / 4 / 3;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(24px, 5vh, 56px);
+  padding: clamp(28px, 4.5vw, 88px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+  color: white;
+  background: var(--navy);
+}
+
+.dealership img, .dealership::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+}
+
+.dealership img.current {
+  z-index: -2;
+  opacity: 0;
+}
+
+.dealership img.current[data-ready] {
+  opacity: 1;
+}
+
+@keyframes dissolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dealership img.current[data-ready]:not(:only-of-type) {
+    animation: dissolve 1.3s ease-in-out;
+  }
+}
+
+.dealership::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(#101d4814 10%, #101d4855 38%, #0d194cdb 78%, #0d194cf7);
+}
+
+.dealership p {
+  font-size: clamp(44px, 5.2vw, 92px);
+  line-height: 1.03;
+  font-weight: 750;
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+.slide-footer, .slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slide-footer {
+  gap: 12px;
+  border-top: 1px solid #ffffff47;
+  padding-top: 22px;
+}
+
+.slide-footer strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.slide-footer strong + span {
+  font-size: 14px;
+  color: #d7def3;
+}
+
+.slide-controls button {
+  width: 42px;
+  height: 42px;
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.slide-controls button:is(:hover, :focus-visible) {
+  background: #ffffff29;
+  outline-color: white;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 48px clamp(28px, 5vw, 84px);
+}
+
+.signin {
+  width: min(100%, 404px);
+}
+
+.signin h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(32px, 3.4vw, 46px);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.intro {
+  color: var(--secondary);
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.signin .ant-alert {
+  margin-top: 20px;
+}
+
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  height: 54px;
+  background: var(--navy);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.google img {
+  padding: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+.google:hover {
+  background: #283b87;
+}
+
+.google:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+[data-theme="dark"] .google {
+  background: #304886;
+}
+
+[data-theme="dark"] .google:hover {
+  background: #405fa8;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 940px), (max-aspect-ratio: 5/4) {
+  .access {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dealership {
+    display: none;
+  }
+
+  .access header {
+    padding: 24px 20px 0;
+  }
+
+  .entry {
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    gap: 10px;
+  }
+
+  .wordmark {
+    width: min(40vw, 150px);
+  }
+}
+
+@media (max-width: 440px) {
+  .makes {
+    width: min(76%, 280px);
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 4px;
+  }
+}

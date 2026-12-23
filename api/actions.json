@@ -1,0 +1,82 @@
+{
+  "actions": [
+    "hub.access.view",
+    "hub.accounts.manage",
+    "hub.directory.sync",
+    "hub.grants.replace",
+    "hub.rooftops.create",
+    "hub.dealerships.create",
+    "hub.placements.manage",
+    "hub.google.create",
+    "hub.google.archive",
+    "hub.google.unarchive",
+    "hub.google.move",
+    "hub.entra.create",
+    "hub.entra.delete"
+  ],
+  "scopesWithoutId": ["global", "corporate"],
+  "scopesWithId": ["rooftop", "dealership"],
+  "roles": [
+    { "code": "president", "label": "President / Co-owner", "department": "Executive", "scopes": ["corporate"], "actions": [] },
+    { "code": "general_manager", "label": "General Manager", "department": "Executive", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "director_of_operations", "label": "Director of Operations", "department": "Operations", "scopes": ["corporate"], "actions": [] },
+    { "code": "platform_director", "label": "Platform Director", "department": "Operations", "scopes": ["corporate"], "actions": [] },
+    { "code": "honda_platform_director", "label": "Honda Platform Director", "department": "Operations", "scopes": ["corporate"], "actions": [] },
+
+    { "code": "general_sales_manager", "label": "General Sales Manager", "department": "Sales", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "sales_manager", "label": "Sales Manager", "department": "Sales", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "sales_associate", "label": "Sales Associate", "department": "Sales", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "sales_bdc", "label": "Sales BDC", "department": "Sales", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "finance_director", "label": "Finance Director", "department": "Finance", "scopes": ["corporate"], "actions": [] },
+    { "code": "finance_manager", "label": "Finance Manager", "department": "Finance", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "office_manager", "label": "Office Manager", "department": "Accounting", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "accounting_associate", "label": "Accounting Associate", "department": "Accounting", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "fixed_operations_director", "label": "Fixed Operations Director", "department": "Fixed Operations", "scopes": ["corporate"], "actions": [] },
+
+    { "code": "service_manager", "label": "Service Manager", "department": "Service", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "service_writer", "label": "Service Writer", "department": "Service", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "service_technician", "label": "Service Technician", "department": "Service", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "service_bdc", "label": "Service BDC", "department": "Service", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "parts_manager", "label": "Parts Manager", "department": "Parts", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "parts_associate", "label": "Parts Associate", "department": "Parts", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "detail_manager", "label": "Detail Manager", "department": "Detail", "scopes": ["rooftop", "dealership"], "actions": [] },
+    { "code": "detail_associate", "label": "Detail Associate", "department": "Detail", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "cashier_associate", "label": "Cashier Associate", "department": "Cashiers", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "inventory_manager", "label": "Inventory Manager", "department": "Inventory", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "receptionist", "label": "Receptionist", "department": "Reception", "scopes": ["rooftop", "dealership"], "actions": [] },
+
+    { "code": "it_director", "label": "IT Director", "department": "IT", "scopes": ["corporate"], "actions": [] },
+    { "code": "it", "label": "IT", "department": "IT", "scopes": ["corporate"], "actions": [] },
+
+    {
+      "code": "root",
+      "label": "Root",
+      "department": "Hub administration",
+      "scopes": ["global"],
+      "actions": [
+        "hub.access.view",
+        "hub.accounts.manage",
+        "hub.directory.sync",
+        "hub.grants.replace",
+        "hub.rooftops.create",
+        "hub.dealerships.create",
+        "hub.placements.manage",
+        "hub.google.create",
+        "hub.google.archive",
+        "hub.google.unarchive",
+        "hub.google.move",
+        "hub.entra.create",
+        "hub.entra.delete"
+      ]
+    }
+  ]
+}
